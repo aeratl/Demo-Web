@@ -1,0 +1,105 @@
+/* Shared header, footer, nav behaviour, reveal animations, product + blog cards. */
+(function () {
+  const S = window.SITE;
+  const pages = [
+    ["index.html", "Home"], ["profile.html", "Profile"], ["exports.html", "Exports"],
+    ["imports.html", "Imports"], ["blogs.html", "Blogs"], ["contact.html", "Contact Us"]
+  ];
+  const current = (location.pathname.split("/").pop() || "index.html");
+  const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  window.esc = esc;
+
+  const logo = `<a class="brand" href="index.html" aria-label="${esc(S.name)} – home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="7" fill="#C9DF8A"/><path d="M20 3v8M20 29v8M3 20h8M29 20h8" stroke="currentColor" stroke-width="3"/></svg></span>
+      <span class="brand-text"><strong>${esc(S.shortName)}</strong><small>INTERNATIONAL</small></span></a>`;
+
+  const header = document.getElementById("site-header");
+  if (header) {
+    header.innerHTML = `<div class="container nav-bar">${logo}
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="primary-nav" aria-label="Primary"><ul>${pages.map(([h, t]) =>
+        `<li><a href="${h}"${h === current ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul></nav></div>`;
+    const btn = header.querySelector(".nav-toggle");
+    btn.addEventListener("click", () => {
+      const open = header.classList.toggle("nav-open");
+      btn.setAttribute("aria-expanded", open);
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && header.classList.contains("nav-open")) btn.click(); });
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 24);
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  const footer = document.getElementById("site-footer");
+  if (footer) {
+    const contactLines = [
+      `<p>${S.address.map(esc).join("<br>")}</p>`,
+      S.phones.length ? `<p>${S.phones.map(p => `<a href="tel:${p.replace(/\s/g, "")}">${esc(p)}</a>`).join("<br>")}</p>` : "",
+      S.email ? `<p><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ""
+    ].join("");
+    footer.innerHTML = `<div class="container footer-grid">
+      <div>${logo}<p class="footer-note">Kochi-based exporter connecting Indian manufacturers with buyers in the Middle East, Africa, Asia and beyond.</p></div>
+      <div><h3>Explore</h3><ul>${pages.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
+      <div><h3>Product groups</h3><ul>${window.CATEGORIES.map(c => `<li><a href="exports.html#${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></div>
+      <div><h3>Contact</h3>${contactLines}<a class="btn btn-lime btn-sm" href="contact.html">Request a quote</a></div></div>
+      <div class="container footer-base"><span>&copy; ${new Date().getFullYear()} ${esc(S.name)}. All rights reserved.</span><a href="https://wa.me/${esc(S.whatsapp)}" rel="noopener">WhatsApp us</a></div>`;
+  }
+
+  // Cards ---------------------------------------------------------
+  window.productCard = (p) => `<article class="card product-card reveal" data-id="${p.id}">
+      <div class="card-media">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" width="400" height="300">` : window.artSVG(p.art)}</div>
+      <div class="card-body"><span class="chip">${esc(window.CATEGORIES.find(c => c.id === p.cat).name)}</span>
+        <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+        <div class="card-actions"><button class="btn btn-ghost btn-sm" data-details="${p.id}">View Details</button>
+        <a class="btn btn-primary btn-sm" href="contact.html?product=${encodeURIComponent(p.name)}">Request Quotation</a></div></div></article>`;
+
+  window.blogCard = (b, featured) => `<article class="card blog-card reveal${featured ? " featured" : ""}">
+      <div class="card-media">${window.artSVG(b.art)}</div>
+      <div class="card-body">${b.date ? `<time datetime="${esc(b.date)}">${new Date(b.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>` : `<span class="chip">Article</span>`}
+        <h3>${esc(b.title)}</h3><p>${esc(b.intro)}</p>
+        ${b.url ? `<a class="btn btn-ghost btn-sm" href="${esc(b.url)}" target="_blank" rel="noopener">Read More <span aria-hidden="true">→</span></a>` : `<span class="btn btn-ghost btn-sm" aria-disabled="true" style="opacity:.6;cursor:default">Coming soon</span>`}</div></article>`;
+
+  // Scroll reveal --------------------------------------------------
+  window.observeReveal = (root) => {
+    const els = (root || document).querySelectorAll(".reveal:not(.in)");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver((en) => en.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
+    els.forEach(e => io.observe(e));
+  };
+
+  // Home / generic mounts -----------------------------------------
+  // DEMO PHOTOS (Unsplash, free licence – replace with the company's own photographs in assets/images/).
+  const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=70&w=${w || 1200}`;
+  window.PHOTOS = {
+    pipesStack: "photo-1763950865631-4ca11bebe017",
+    pipesLarge: "photo-1721622045835-51a5447f281c",
+    pipesRusty: "photo-1769012334805-eb47a65b5d54",
+    port: "photo-1590497008432-598f04441de8",
+    warehouse: "photo-1774008589263-b304c00550ba"
+  };
+  window.mountMedia = (el, art, photo, w, alt) => {
+    el.innerHTML = window.artSVG(art);
+    if (!photo) return;
+    const img = new Image();
+    img.alt = alt || ""; img.loading = el.dataset.eager ? "eager" : "lazy"; img.decoding = "async";
+    img.onload = () => { el.innerHTML = ""; el.appendChild(img); };
+    img.src = U(window.PHOTOS[photo], w);
+  };
+  document.querySelectorAll("[data-art]").forEach(el => window.mountMedia(el, el.dataset.art, el.dataset.photo, el.dataset.w, el.dataset.alt));
+  const latest = document.getElementById("latest-blogs");
+  if (latest) latest.innerHTML = window.BLOGS.slice(0, 3).map(b => window.blogCard(b)).join("");
+  const blogGrid = document.getElementById("blog-grid");
+  if (blogGrid) blogGrid.innerHTML = window.BLOGS.map((b, i) => window.blogCard(b, i === 0)).join("");
+  const featured = document.getElementById("featured-categories");
+  if (featured) {
+    const art = { steel: "beam", timber: "timber", boards: "board", pipes: "pipes", hvac: "ac", raw: "aggregate" };
+    const photo = { steel: "pipesLarge", raw: "warehouse" };
+    featured.innerHTML = window.CATEGORIES.map((c, i) => `<a class="cat-tile reveal" href="exports.html#${c.id}">
+      <div class="card-media" data-art="${art[c.id]}"${photo[c.id] ? ` data-photo="${photo[c.id]}" data-w="700" data-alt="${esc(c.name)}"` : ""}></div><div class="cat-meta"><span class="idx">0${i + 1}</span><h3>${esc(c.name)}</h3>
+      <span class="count">${window.PRODUCTS.filter(p => p.cat === c.id).length} products</span></div></a>`).join("");
+  }
+  document.querySelectorAll("#featured-categories [data-art]").forEach(el => window.mountMedia(el, el.dataset.art, el.dataset.photo, el.dataset.w, el.dataset.alt));
+  const brands = document.getElementById("brand-partners");
+  if (brands) brands.innerHTML = window.BRANDS.map(g => `<div class="brand-group reveal"><h3>${esc(g.group)}</h3><ul>${g.names.map(n => `<li>${esc(n)}</li>`).join("")}</ul>${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>`).join("");
+  window.observeReveal();
+})();
