@@ -72,14 +72,38 @@
     el.innerHTML = window.artSVG(art);
   };
   document.querySelectorAll("[data-art]").forEach(el => window.mountMedia(el, el.dataset.art));
-  const heroSlides = Array.from(document.querySelectorAll(".hero-bg .hero-slide"));
-  if (heroSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let activeSlide = 0;
+  const startSlideshow = (selector) => {
+    const slides = Array.from(document.querySelectorAll(selector));
+    if (!slides.length) return;
+    let activeSlide = slides.findIndex(slide => slide.classList.contains("is-active"));
+    if (activeSlide < 0) activeSlide = 0;
+    const setActiveSlide = () => {
+      slides.forEach((slide, index) => {
+        const isActive = index === activeSlide;
+        slide.classList.toggle("is-active", isActive);
+        slide.setAttribute("aria-hidden", String(!isActive));
+      });
+    };
+    setActiveSlide();
+    if (slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     window.setInterval(() => {
-      heroSlides[activeSlide].classList.remove("is-active");
-      activeSlide = (activeSlide + 1) % heroSlides.length;
-      heroSlides[activeSlide].classList.add("is-active");
+      activeSlide = (activeSlide + 1) % slides.length;
+      setActiveSlide();
     }, 6000);
+  };
+  startSlideshow(".hero-bg .hero-slide");
+  const officeTrack = document.querySelector(".office-photo-track");
+  if (officeTrack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const officeSlides = Array.from(officeTrack.querySelectorAll(".office-slide"));
+    if (officeSlides.length > 1) {
+      officeSlides.forEach(slide => {
+        const clone = slide.cloneNode(true);
+        clone.alt = "";
+        clone.setAttribute("aria-hidden", "true");
+        officeTrack.appendChild(clone);
+      });
+      officeTrack.classList.add("is-moving");
+    }
   }
   const latest = document.getElementById("latest-blogs");
   if (latest) latest.innerHTML = window.BLOGS.slice(0, 3).map(b => window.blogCard(b)).join("");
@@ -88,11 +112,24 @@
   const featured = document.getElementById("featured-categories");
   if (featured) {
     const art = { steel: "beam", timber: "timber", boards: "board", pipes: "pipes", hvac: "ac", raw: "aggregate" };
-    featured.innerHTML = window.CATEGORIES.map((c, i) => `<a class="cat-tile reveal" href="exports.html#${c.id}">
-      <div class="card-media" data-art="${art[c.id]}"></div><div class="cat-meta"><span class="idx">0${i + 1}</span><h3>${esc(c.name)}</h3>
-      <span class="count">${window.PRODUCTS.filter(p => p.cat === c.id).length} products</span></div></a>`).join("");
+    const photos = {
+      steel: { src: "assets/images/category-steel.jpg", alt: "Structural steel beams" },
+      timber: { src: "assets/images/category-timber.jpg", alt: "Stacks of sawn timber" },
+      boards: { src: "assets/images/category-boards-interior.jpg", alt: "Finished living room interior" },
+      pipes: { src: "assets/images/category-pipes.jpg", alt: "Industrial pipes and valve fittings" },
+      hvac: { src: "assets/images/category-hvac-electrical.jpg", alt: "Commercial HVAC condenser units" },
+      raw: { src: "assets/images/category-raw-materials.jpg", alt: "Raw steel materials in storage" }
+    };
+    featured.innerHTML = window.CATEGORIES.map((c, i) => {
+      const photo = photos[c.id];
+      const media = photo
+        ? `<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async" width="800" height="600">`
+        : window.artSVG(art[c.id]);
+      return `<a class="cat-tile reveal" href="exports.html#${c.id}">
+        <div class="card-media">${media}</div><div class="cat-meta"><span class="idx">0${i + 1}</span><h3>${esc(c.name)}</h3>
+        <span class="count">${window.PRODUCTS.filter(p => p.cat === c.id).length} products</span></div></a>`;
+    }).join("");
   }
-  document.querySelectorAll("#featured-categories [data-art]").forEach(el => window.mountMedia(el, el.dataset.art));
   const brands = document.getElementById("brand-partners");
   if (brands) brands.innerHTML = window.BRANDS.map(g => `<div class="brand-group reveal">${g.image ? `<img class="brand-media" src="${esc(g.image)}" alt="${esc(g.group)}" loading="lazy" width="800" height="500">` : ""}<h3>${esc(g.group)}</h3>${g.names.length ? `<ul>${g.names.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>`).join("");
   window.observeReveal();
