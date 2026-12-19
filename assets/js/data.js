@@ -61,11 +61,12 @@ window.CATEGORIES = [
 
 /* BRAND PARTNERS – shown as names only (no logos). */
 window.BRANDS = [
-  { group: "Steel", names: ["JSW Steel", "Tata Tiscon", "SAIL"] },
-  { group: "Waterproofing & Chemicals", names: ["Sika", "Mapei", "Fosroc"], note: "Mapei – adhesives, grouts & waterproofing." },
-  { group: "Paints & Coatings", names: ["Asian Paints", "Berger", "Dulux"] },
-  { group: "Electrical & MEP", names: ["Havells", "Polycab", "Schneider", "LG"] },
-  { group: "Pipes & Plumbing", names: ["Astral", "Supreme", "Finolex"] }
+  { group: "Pipes & Plumbing", image: "assets/images/brand-pipes-plumbing.jpg", names: ["Astral", "Supreme", "Finolex"] },
+  { group: "Electrical & MEP", image: "assets/images/brand-electrical-mep.jpg", names: ["Havells", "Polycab", "Schneider", "LG"] },
+  { group: "Paints & Coatings", image: "assets/images/brand-paints-coatings.jpg", names: ["Asian Paints", "Berger", "Dulux"] },
+  { group: "Waterproofing & Chemicals", image: "assets/images/brand-waterproofing-chemicals.jpg", names: ["Sika", "Mapei", "Fosroc"], note: "Mapei – adhesives, grouts & waterproofing." },
+  { group: "Steel & Roofing", image: "assets/images/brand-steel-roofing.jpg", names: ["JSW Steel", "Tata Tiscon", "SAIL"] },
+  { group: "Cement & Construction", image: "assets/images/brand-cement-construction.jpg", names: ["UltraTech", "ACC", "Ambuja", "Ramco"] }
 ];
 
 /* BLOGS – topics only for now. Set "url" to the live article and add

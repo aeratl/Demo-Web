@@ -65,7 +65,11 @@ def hero(title, lede, eyebrow):
 # ---------------- HOME ----------------
 page("index.html", "Aksun International – Import Export Company in Kochi, Kerala",
  "Aksun International Pvt Ltd, Kochi: connecting Indian manufacturers with buyers in the Middle East, Africa, Asia and beyond. Structural steel, timber, boards, pipes, electrical and more.",
- """<section class="hero"><div class="hero-bg" data-art="pipes" data-photo="pipesStack" data-w="2000" data-eager="1" role="presentation"></div>
+ """<section class="hero"><div class="hero-bg" role="presentation">
+<img class="hero-slide is-active" src="assets/images/hero-warehouse.jpg" alt="" fetchpriority="high" decoding="async">
+<img class="hero-slide" src="assets/images/hero-office.jpg" alt="" decoding="async">
+<img class="hero-slide" src="assets/images/hero-loading.jpg" alt="" decoding="async">
+</div>
 <div class="container"><span class="eyebrow" style="color:var(--lime)">Kochi · Kerala · India</span>
 <h1>Connecting <em>India</em> to the World.</h1>
 <p class="lede">Aksun links Indian manufacturers with buyers in the Middle East, Africa, Asia and beyond.</p>

@@ -57,6 +57,8 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);background:var(--forest);overflow:hidden;padding:9rem 0 5rem}
 .hero-bg{position:absolute;inset:0;opacity:.55} .hero-bg svg{width:100%;height:100%}
 .hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.hero-bg .hero-slide.is-active{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--forest) 5%,rgba(16,42,39,.55) 60%,rgba(16,42,39,.2));}
 .hero .container{position:relative;z-index:2}
 .hero h1{max-width:14ch;margin-bottom:1.2rem} .hero h1 em{font-style:normal;color:var(--lime)}
@@ -149,6 +151,7 @@ textarea{min-height:130px;resize:vertical}
 
 .brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
 .brand-group{padding:1.5rem;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius)}
+.brand-media{width:calc(100% + 3rem);height:150px;object-fit:cover;margin:-1.5rem -1.5rem 1.35rem;border-radius:0 0 var(--radius) var(--radius)}
 .brand-group h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:1rem}
 .brand-group ul{list-style:none;margin:0;padding:0} .brand-group li{font:800 1.2rem var(--head);letter-spacing:-.01em;padding:.35rem 0;border-bottom:1px solid var(--line)} .brand-group li:last-child{border:0}
 .brand-group p{font-size:.88rem;margin:.8rem 0 0;color:rgba(20,35,43,.7)}

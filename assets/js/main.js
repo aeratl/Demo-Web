@@ -68,24 +68,19 @@
   };
 
   // Home / generic mounts -----------------------------------------
-  // DEMO PHOTOS (Unsplash, free licence – replace with the company's own photographs in assets/images/).
-  const U = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=70&w=${w || 1200}`;
-  window.PHOTOS = {
-    pipesStack: "photo-1763950865631-4ca11bebe017",
-    pipesLarge: "photo-1721622045835-51a5447f281c",
-    pipesRusty: "photo-1769012334805-eb47a65b5d54",
-    port: "photo-1590497008432-598f04441de8",
-    warehouse: "photo-1774008589263-b304c00550ba"
-  };
-  window.mountMedia = (el, art, photo, w, alt) => {
+  window.mountMedia = (el, art) => {
     el.innerHTML = window.artSVG(art);
-    if (!photo) return;
-    const img = new Image();
-    img.alt = alt || ""; img.loading = el.dataset.eager ? "eager" : "lazy"; img.decoding = "async";
-    img.onload = () => { el.innerHTML = ""; el.appendChild(img); };
-    img.src = U(window.PHOTOS[photo], w);
   };
-  document.querySelectorAll("[data-art]").forEach(el => window.mountMedia(el, el.dataset.art, el.dataset.photo, el.dataset.w, el.dataset.alt));
+  document.querySelectorAll("[data-art]").forEach(el => window.mountMedia(el, el.dataset.art));
+  const heroSlides = Array.from(document.querySelectorAll(".hero-bg .hero-slide"));
+  if (heroSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let activeSlide = 0;
+    window.setInterval(() => {
+      heroSlides[activeSlide].classList.remove("is-active");
+      activeSlide = (activeSlide + 1) % heroSlides.length;
+      heroSlides[activeSlide].classList.add("is-active");
+    }, 6000);
+  }
   const latest = document.getElementById("latest-blogs");
   if (latest) latest.innerHTML = window.BLOGS.slice(0, 3).map(b => window.blogCard(b)).join("");
   const blogGrid = document.getElementById("blog-grid");
@@ -93,13 +88,12 @@
   const featured = document.getElementById("featured-categories");
   if (featured) {
     const art = { steel: "beam", timber: "timber", boards: "board", pipes: "pipes", hvac: "ac", raw: "aggregate" };
-    const photo = { steel: "pipesLarge", raw: "warehouse" };
     featured.innerHTML = window.CATEGORIES.map((c, i) => `<a class="cat-tile reveal" href="exports.html#${c.id}">
-      <div class="card-media" data-art="${art[c.id]}"${photo[c.id] ? ` data-photo="${photo[c.id]}" data-w="700" data-alt="${esc(c.name)}"` : ""}></div><div class="cat-meta"><span class="idx">0${i + 1}</span><h3>${esc(c.name)}</h3>
+      <div class="card-media" data-art="${art[c.id]}"></div><div class="cat-meta"><span class="idx">0${i + 1}</span><h3>${esc(c.name)}</h3>
       <span class="count">${window.PRODUCTS.filter(p => p.cat === c.id).length} products</span></div></a>`).join("");
   }
-  document.querySelectorAll("#featured-categories [data-art]").forEach(el => window.mountMedia(el, el.dataset.art, el.dataset.photo, el.dataset.w, el.dataset.alt));
+  document.querySelectorAll("#featured-categories [data-art]").forEach(el => window.mountMedia(el, el.dataset.art));
   const brands = document.getElementById("brand-partners");
-  if (brands) brands.innerHTML = window.BRANDS.map(g => `<div class="brand-group reveal"><h3>${esc(g.group)}</h3><ul>${g.names.map(n => `<li>${esc(n)}</li>`).join("")}</ul>${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>`).join("");
+  if (brands) brands.innerHTML = window.BRANDS.map(g => `<div class="brand-group reveal">${g.image ? `<img class="brand-media" src="${esc(g.image)}" alt="${esc(g.group)}" loading="lazy" width="800" height="500">` : ""}<h3>${esc(g.group)}</h3>${g.names.length ? `<ul>${g.names.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}${g.note ? `<p>${esc(g.note)}</p>` : ""}</div>`).join("");
   window.observeReveal();
 })();
