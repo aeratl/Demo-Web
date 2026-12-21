@@ -20,6 +20,9 @@
 }
 @media (max-width:640px){
   body{font-size:1rem}
+  .brand-logo{width:150px;height:50px}
+  .hero h1{font-size:clamp(2.5rem,12vw,3rem)}
+  h2{font-size:clamp(1.875rem,8vw,2.125rem)}
   .container{width:min(100% - 2rem,var(--max))}
   .grid-3,.grid-2,.grid-4,.grid-5,.steps,.featured-cats,.form,.footer-grid{grid-template-columns:1fr}
   .hero{padding-bottom:3.5rem} .hero::after{background:linear-gradient(0deg,var(--forest) 15%,rgba(16,42,39,.6))}

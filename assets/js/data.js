@@ -69,13 +69,15 @@ window.BRANDS = [
   { group: "Cement & Construction", image: "assets/images/brand-cement-construction.jpg", names: ["UltraTech", "ACC", "Ambuja", "Ramco"] }
 ];
 
-/* BLOGS – topics only for now. Set "url" to the live article and add
-   "date": "YYYY-MM-DD" once published; until then the card shows "Coming soon". */
+/* BLOGS – Set "url" to the live article once published. */
 window.BLOGS = [
-  { title: "Choosing Structural Steel Sections for Construction", art: "beam", url: "", date: "",
-    intro: "How beams, columns, channels, angles and hollow sections differ, and what to ask a supplier before ordering." },
-  { title: "Treated Pine for Outdoor Decking in Humid Climates", art: "decking", url: "", date: "",
-    intro: "Why pressure-treated pine is used for garden decks and what to consider for moisture and pests." },
-  { title: "From Kochi to Your Port: How an Export Order Moves", art: "ship", url: "", date: "",
-    intro: "The four steps behind every order: source, quality check and pack, ship, and deliver." }
+  { title: "India's Expanding Global Trade Partnerships: New Opportunities for Exporters", art: "ship", image: "assets/images/blog-global-trade-partnerships.jpg", url: "blog-india-global-trade-partnerships.html", date: "2026-12-21", readTime: "4 min read", category: "Global Trade",
+    intro: "India's latest trade agreements with Canada, the United States and the European Union create new opportunities for exporters and international businesses.",
+    sourceLabel: "Government of India's Press Information Bureau", sourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351489&lang=2&reg=48" },
+  { title: "India's Steel Trade with Europe: New Developments in Export Quotas and Metal Scrap", art: "beam", image: "assets/images/blog-india-steel-europe.jpg", url: "blog-india-steel-europe.html", date: "2026-12-21", readTime: "4 min read", category: "Steel Industry",
+    intro: "Recent developments in steel export quotas and metal scrap regulations highlight changing opportunities in India's steel trade with Europe.",
+    sourceLabel: "Business Standard", sourceUrl: "https://www.business-standard.com/economy/news/india-secures-higher-steel-export-quota-under-eu-fta-opens-talks-on-cbam-126121601375_1.html" },
+  { title: "Global Shipping and Supply Chains in 2027: What International Traders Should Prepare For", art: "ship", image: "assets/images/blog-global-shipping-2027.jpg", url: "blog-global-shipping-2027.html", date: "2026-12-21", readTime: "4 min read", category: "Shipping & Logistics",
+    intro: "Global shipping disruptions, freight costs and changing maritime routes are shaping the outlook for international traders entering 2027.",
+    sourceLabel: "UNCTAD", sourceUrl: "https://unctad.org/press-material/global-maritime-trade-set-stall-2026-amid-shipping-disruptions-and-trade-uncertainty" }
 ];

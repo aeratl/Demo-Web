@@ -10,8 +10,7 @@
   window.esc = esc;
 
   const logo = `<a class="brand" href="index.html" aria-label="${esc(S.name)} – home">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="7" fill="#C9DF8A"/><path d="M20 3v8M20 29v8M3 20h8M29 20h8" stroke="currentColor" stroke-width="3"/></svg></span>
-      <span class="brand-text"><strong>${esc(S.shortName)}</strong><small>INTERNATIONAL</small></span></a>`;
+      <img class="brand-logo" src="assets/images/aksun-logo.png" alt="${esc(S.name)}" width="220" height="140"></a>`;
 
   const header = document.getElementById("site-header");
   if (header) {
@@ -54,10 +53,11 @@
         <a class="btn btn-primary btn-sm" href="contact.html?product=${encodeURIComponent(p.name)}">Request Quotation</a></div></div></article>`;
 
   window.blogCard = (b, featured) => `<article class="card blog-card reveal${featured ? " featured" : ""}">
-      <div class="card-media">${window.artSVG(b.art)}</div>
-      <div class="card-body">${b.date ? `<time datetime="${esc(b.date)}">${new Date(b.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</time>` : `<span class="chip">Article</span>`}
+      <div class="card-media">${b.image ? `<img src="${esc(b.image)}" alt="${esc(b.title)}" loading="lazy" width="400" height="300">` : window.artSVG(b.art)}</div>
+      <div class="card-body">${b.category ? `<span class="chip">${esc(b.category)}</span>` : `<span class="chip">Article</span>`}
+        ${b.date ? `<time datetime="${esc(b.date)}">${new Date(b.date + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}${b.readTime ? ` · ${esc(b.readTime)}` : ""}</time>` : ""}
         <h3>${esc(b.title)}</h3><p>${esc(b.intro)}</p>
-        ${b.url ? `<a class="btn btn-ghost btn-sm" href="${esc(b.url)}" target="_blank" rel="noopener">Read More <span aria-hidden="true">→</span></a>` : `<span class="btn btn-ghost btn-sm" aria-disabled="true" style="opacity:.6;cursor:default">Coming soon</span>`}</div></article>`;
+        ${b.url ? `<a class="btn btn-ghost btn-sm" href="${esc(b.url)}"${/^https?:\/\//.test(b.url) ? ' target="_blank" rel="noopener"' : ""}>Read More <span aria-hidden="true">→</span></a>` : `<span class="btn btn-ghost btn-sm" aria-disabled="true" style="opacity:.6;cursor:default">Coming soon</span>`}</div></article>`;
 
   // Scroll reveal --------------------------------------------------
   window.observeReveal = (root) => {

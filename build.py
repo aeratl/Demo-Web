@@ -15,9 +15,9 @@ HEAD = """<!doctype html>
 <link rel="canonical" href="{file}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website">
 <meta name="theme-color" content="#102A27">
-<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/images/aksun-logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Newsreader:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/global.css"><link rel="stylesheet" href="assets/css/responsive.css">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Aksun International Pvt Ltd","address":{{"@type":"PostalAddress","streetAddress":"Second Floor, Door No. 66, 1150, Kalabhavan Rd., North Kaloor, Kaloor","addressLocality":"Kochi","addressRegion":"Kerala","postalCode":"682018","addressCountry":"IN"}}}}</script>
 </head>
@@ -103,9 +103,6 @@ page("index.html", "Aksun International – Import Export Company in Kochi, Kera
 <section class="dark"><div class="container"><div class="section-head reveal"><span class="eyebrow">End-to-end logistics</span><h2>From Indian mills to your port.</h2></div>
 <div class="steps"><div class="step reveal"><h3>Source</h3><p>Indian mills and manufacturers.</p></div><div class="step reveal"><h3>QC &amp; Pack</h3><p>Quality-checked and packed for shipping in Kochi.</p></div><div class="step reveal"><h3>Ship</h3><p>Sea freight to your destination.</p></div><div class="step reveal"><h3>Deliver</h3><p>Delivered to your port.</p></div></div></div></section>
 
-<section class="photo-strip" aria-label="Operations"><div class="container grid grid-3"><div class="card-media reveal" data-art="pipes" data-photo="pipesRusty" data-w="800" data-alt="Pipes and fittings"></div><div class="card-media reveal" data-art="hollow" data-photo="warehouse" data-w="800" data-alt="Industrial warehouse interior"></div><div class="card-media reveal" data-art="ship" data-photo="port" data-w="800" data-alt="Export shipping port"></div></div>
-<p class="container" style="font-size:.78rem;opacity:.6;margin-top:.8rem">Demo photographs via Unsplash (Zoshua Colah, engin akyurt, Eric Prouzet, Timelab, Fer Troulik). To be replaced with company photographs.</p></section>
-
 <section><div class="container"><div class="section-head reveal"><span class="eyebrow">Brand partners</span><h2>Established brands, sourced for you.</h2></div>
 <div class="brand-grid" id="brand-partners"></div></div></section>
 
@@ -172,6 +169,70 @@ page("blogs.html", "Blog – Steel, Timber & Export Insights | Aksun Internation
  hero("Materials &amp; export, explained.", "Practical guides from our team. Articles are being published.", "Blog") + """
 <section><div class="container"><div class="grid grid-3" id="blog-grid"></div></div></section>
 """ + cta())
+
+# ---------------- BLOG ARTICLES ----------------
+def article(file, title, category, body, source_name, source_url, image):
+    page(file, title + " | Aksun International",
+         title + ".",
+         hero(category, "21 December 2026 · 4 min read", "Insights") +
+         f"""<section><article class="container article-layout">
+<header class="article-header"><h1>{title}</h1></header>
+<img class="article-cover" src="{image}" alt="{title}" width="1200" height="675">
+<div class="article-body">{body}</div>
+<div class="article-source">Source: <a href="{source_name and source_url}" target="_blank" rel="noopener">{source_name}</a></div>
+</article></section>""" + cta())
+
+article("blog-india-global-trade-partnerships.html",
+"India’s Expanding Global Trade Partnerships: New Opportunities for Exporters",
+"Global Trade",
+"""<p>India has taken significant steps to expand its international trade relationships in December 2026, creating new opportunities for businesses looking to participate in global markets.</p>
+<p>According to India’s Press Information Bureau, the country concluded negotiations for a Comprehensive Economic Partnership Agreement (CEPA) with Canada, announced an interim trade agreement with the United States, and signed a Free Trade Agreement with the European Union.</p>
+<p>India’s goods and services exports reached an estimated US$863.1 billion in FY 2025–26. Exports during April–November 2026–27 were estimated at US$645.07 billion, representing 15.26% growth compared with the corresponding period.</p>
+<h2>What does this mean for exporters?</h2>
+<ul><li>Potentially improved access to international markets.</li><li>New opportunities for agricultural and manufactured products.</li><li>Greater scope for international business partnerships.</li><li>Opportunities for MSMEs to explore overseas customers.</li><li>Increased importance of quality standards and export documentation.</li></ul>
+<h2>The road ahead</h2>
+<p>Trade agreements can create new opportunities, but businesses must understand product-specific tariff rules, certification requirements, logistics costs and destination-market regulations before entering new markets.</p>
+<p>For Indian exporters and international trading companies, staying informed about these developments is essential to building sustainable global business relationships.</p>
+<p><em>Source: Government of India’s Press Information Bureau, 18 December 2026.</em></p>""",
+"Government of India’s Press Information Bureau",
+"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351489&lang=2&reg=48",
+"assets/images/blog-global-trade-partnerships.jpg")
+
+article("blog-india-steel-europe.html",
+"India’s Steel Trade with Europe: New Developments in Export Quotas and Metal Scrap",
+"Steel Industry",
+"""<p>India’s steel industry is entering an important phase in its trade relationship with the European Union, following recent developments involving steel export quotas and metal scrap regulations.</p>
+<p>In December 2026, India secured a country-specific steel export quota of approximately 1.94 million tonnes under the EU’s new steel import framework. This is higher than the 1.64 million tonnes reflected in the India-EU trade agreement text.</p>
+<p>Another important development is the European Union’s approval of exports of ferrous scrap and other recyclable metal materials to India.</p>
+<h2>Why is this important?</h2>
+<p>Steel scrap is an important raw material for steel production, particularly for recycling-based manufacturing. Continued access to international scrap supplies can support manufacturers that depend on imported raw materials.</p>
+<p>The developments also highlight the importance of understanding the EU’s Carbon Border Adjustment Mechanism (CBAM), which requires relevant emissions information for covered imported goods.</p>
+<h2>What should businesses watch?</h2>
+<ul><li>Changes in steel import and export quotas.</li><li>International steel prices and raw material availability.</li><li>Scrap metal sourcing and recycling opportunities.</li><li>Carbon reporting and compliance requirements.</li><li>Changes in European import regulations.</li></ul>
+<h2>Conclusion</h2>
+<p>India’s steel trade relationship with Europe is evolving. For manufacturers, suppliers and international traders, understanding these regulatory and market changes will be important when planning future sourcing and export activities.</p>
+<p><em>Sources: Business Standard, 16 December 2026; Reuters, 16 December 2026.</em></p>""",
+"Business Standard",
+"https://www.business-standard.com/economy/news/india-secures-higher-steel-export-quota-under-eu-fta-opens-talks-on-cbam-126121601375_1.html",
+"assets/images/blog-india-steel-europe.jpg")
+
+article("blog-global-shipping-2027.html",
+"Global Shipping and Supply Chains in 2027: What International Traders Should Prepare For",
+"Shipping &amp; Logistics",
+"""<p>International shipping remains one of the most important factors influencing global trade. As 2026 comes to a close, businesses are looking ahead to another year of changing logistics conditions and supply-chain challenges.</p>
+<p>According to the United Nations Conference on Trade and Development (UNCTAD), global maritime trade is projected to record zero growth in 2026, following 1.9% growth in 2025.</p>
+<p>Disruptions along major shipping routes and maritime chokepoints have contributed to longer journeys, increased fuel costs, port congestion and freight-rate volatility.</p>
+<p>Maersk’s December 2026 outlook also highlights potential supply-chain disruptions that businesses should monitor as they prepare for 2027.</p>
+<h2>How can shipping disruptions affect businesses?</h2>
+<ol><li><strong>Delivery schedules:</strong> Longer routes can increase transportation time.</li><li><strong>Freight costs:</strong> Higher fuel consumption and operational expenses can affect shipping prices.</li><li><strong>Product availability:</strong> Delays can affect the availability of imported raw materials and finished goods.</li><li><strong>Business planning:</strong> Uncertain delivery schedules make inventory management more challenging.</li></ol>
+<h2>How can international traders prepare?</h2>
+<ul><li>Plan shipments with realistic delivery timelines.</li><li>Maintain communication with suppliers and logistics partners.</li><li>Evaluate alternative shipping routes where practical.</li><li>Monitor freight rates and port conditions.</li><li>Maintain appropriate inventory for essential products.</li></ul>
+<h2>Looking towards 2027</h2>
+<p>Supply-chain resilience will remain an important consideration for international businesses. Companies that monitor logistics developments and plan their sourcing and shipping operations carefully will be better prepared to manage uncertainty.</p>
+<p><em>Sources: UNCTAD Review of Maritime Transport 2026, 26 November 2026; Maersk, 2 December 2026.</em></p>""",
+"UNCTAD",
+"https://unctad.org/press-material/global-maritime-trade-set-stall-2026-amid-shipping-disruptions-and-trade-uncertainty",
+"assets/images/blog-global-shipping-2027.jpg")
 
 # ---------------- CONTACT ----------------
 page("contact.html", "Contact Us – Aksun International, Kochi",
