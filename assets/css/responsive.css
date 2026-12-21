@@ -12,6 +12,7 @@
   #primary-nav li:last-child a{margin:.8rem 0 0;text-align:center;padding:1rem}
   .split,.resin,.modal{grid-template-columns:1fr}
   .grid-3{grid-template-columns:repeat(2,1fr)}
+  .credential-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
   .frame{box-shadow:10px 10px 0 var(--lime)}
@@ -25,6 +26,7 @@
   h2{font-size:clamp(1.875rem,8vw,2.125rem)}
   .container{width:min(100% - 2rem,var(--max))}
   .grid-3,.grid-2,.grid-4,.grid-5,.steps,.featured-cats,.form,.footer-grid{grid-template-columns:1fr}
+  .credential-grid{grid-template-columns:1fr}
   .hero{padding-bottom:3.5rem} .hero::after{background:linear-gradient(0deg,var(--forest) 15%,rgba(16,42,39,.6))}
   .btn-row .btn{flex:1 1 100%}
   .search{min-width:100%}
