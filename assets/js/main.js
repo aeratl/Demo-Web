@@ -40,7 +40,10 @@
       <div>${logo}<p class="footer-note">Kochi-based exporter connecting Indian manufacturers with buyers in the Middle East, Africa, Asia and beyond.</p></div>
       <div><h3>Explore</h3><ul>${pages.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
       <div><h3>Product groups</h3><ul>${window.CATEGORIES.map(c => `<li><a href="exports.html#${c.id}">${esc(c.name)}</a></li>`).join("")}</ul></div>
-      <div><h3>Contact</h3>${contactLines}<a class="btn btn-lime btn-sm" href="contact.html">Request a quote</a></div></div>
+      <div><h3>Contact</h3>${contactLines}
+        <p><a href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">WhatsApp ${esc(S.phones[0])}</a></p>
+        ${S.instagram ? `<p><a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a></p>` : ""}
+        <a class="btn btn-lime btn-sm" href="contact.html">Request a quote</a></div></div>
       <div class="container footer-base"><span>&copy; ${new Date().getFullYear()} ${esc(S.name)}. All rights reserved.</span><a href="https://wa.me/${esc(S.whatsapp)}" rel="noopener">WhatsApp us</a></div>`;
   }
 

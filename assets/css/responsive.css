@@ -20,7 +20,7 @@
 }
 @media (max-width:640px){
   body{font-size:1rem}
-  .brand-logo{width:150px;height:50px}
+  .brand-logo{width:175px;height:58px}
   .hero h1{font-size:clamp(2.5rem,12vw,3rem)}
   h2{font-size:clamp(1.875rem,8vw,2.125rem)}
   .container{width:min(100% - 2rem,var(--max))}

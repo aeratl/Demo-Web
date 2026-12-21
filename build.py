@@ -115,11 +115,11 @@ page("index.html", "Aksun International – Import Export Company in Kochi, Kera
 # ---------------- PROFILE ----------------
 page("profile.html", "Company Profile – Aksun International Pvt Ltd, Kochi",
  "Aksun International Pvt Ltd is a Kochi-based import-export company connecting international buyers with reliable Indian manufacturers.",
- hero("Your trusted partner in global trade.", "Who we are, how we work and where we ship.", "Company profile") + f"""
+ hero("Your trusted partner in global trade.", "Who we are, how we work and where we ship.", "Company profile").replace('class="page-hero"', 'class="page-hero profile-hero"') + f"""
 <section><div class="container split"><div class="reveal"><span class="eyebrow">Introduction</span><h2>Aksun International Pvt Ltd</h2>
 <p class="lede">An import-export company based in Kochi, Kerala, connecting international buyers with reliable Indian manufacturers.</p>
 <p>We handle sourcing, quality checks and shipping coordination, so buyers in the Middle East, Africa, Asia and beyond can deal with one partner for multiple product categories. Kochi is our headquarters and sourcing hub.</p></div>
-<div class="frame reveal" data-art="hollow" data-photo="warehouse" data-alt="Industrial warehouse" role="img" aria-label="Industrial warehouse"></div></div></section>
+<div class="frame reveal"><img src="assets/images/company-introduction.png" alt="Aksun International office building in Kochi" loading="lazy" decoding="async"></div></div></section>
 
 <section class="dark"><div class="container"><div class="section-head reveal"><span class="eyebrow">Why Aksun</span><h2>Four reasons buyers work with us.</h2></div><div class="grid grid-4"><div class="value reveal"><span class="n">01</span><h3>Direct manufacturer relationships</h3><p>Established Indian manufacturers and brands.</p></div><div class="value reveal"><span class="n">02</span><h3>Transparent pricing</h3><p>Clear prices and clear product specifications.</p></div><div class="value reveal"><span class="n">03</span><h3>Documentation &amp; logistics</h3><p>Export documentation and logistics support.</p></div><div class="value reveal"><span class="n">04</span><h3>One partner</h3><p>Multiple product categories from a single supplier.</p></div></div></div></section>
 
@@ -140,7 +140,7 @@ page("profile.html", "Company Profile – Aksun International Pvt Ltd, Kochi",
 # ---------------- EXPORTS ----------------
 page("exports.html", "Exports – Product Catalogue | Aksun International",
  "Export catalogue: structural steel, timber and wood, boards and paints, pipes and water systems, HVAC and electrical, and raw materials from Kochi, India.",
- hero("Export catalogue.", "Structural steel, timber, boards, pipes, electrical and raw materials, ready to quote.", "Exports") + """
+ hero("Export catalogue.", "Structural steel, timber, boards, pipes, electrical and raw materials, ready to quote.", "Exports").replace('class="page-hero"', 'class="page-hero exports-hero"') + """
 <section style="padding-top:0"><div class="toolbar"><div class="container toolbar-inner">
 <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><label class="sr" for="search" style="position:absolute;left:-9999px">Search products</label><input id="search" type="search" placeholder="Search products…" autocomplete="off"></div></div></div>
@@ -154,7 +154,7 @@ page("exports.html", "Exports – Product Catalogue | Aksun International",
 # ---------------- IMPORTS ----------------
 page("imports.html", "Imports & Sourcing | Aksun International",
  "Looking for a specific product? Submit your sourcing requirement to Aksun International, Kochi.",
- hero("Sourcing &amp; imports.", "Tell us what you need. We source it, check it and coordinate the shipping.", "Imports") + f"""
+ hero("Sourcing &amp; imports.", "Tell us what you need. We source it, check it and coordinate the shipping.", "Imports").replace('class="page-hero"', 'class="page-hero imports-hero"') + f"""
 <section><div class="container"><div class="section-head reveal"><span class="eyebrow">How we work</span><h2>Four steps from requirement to delivery.</h2></div><div class="steps"><div class="step reveal"><h3>Share requirement</h3><p>Tell us the products, quantities and destination.</p></div><div class="step reveal"><h3>Quote &amp; sample</h3><p>We send a quotation and arrange samples.</p></div><div class="step reveal"><h3>Sourcing &amp; QC</h3><p>We source from manufacturers and check quality.</p></div><div class="step reveal"><h3>Ship &amp; track</h3><p>We coordinate shipping and keep you updated.</p></div></div></div></section>
 
 <section class="white"><div class="container split" style="align-items:start"><div class="reveal"><span class="eyebrow">Sourcing request</span><h2>Looking for a Specific Product?</h2>
@@ -166,7 +166,7 @@ page("imports.html", "Imports & Sourcing | Aksun International",
 # ---------------- BLOGS ----------------
 page("blogs.html", "Blog – Steel, Timber & Export Insights | Aksun International",
  "Guides on structural steel, treated pine and how an export order moves, from Aksun International.",
- hero("Materials &amp; export, explained.", "Practical guides from our team. Articles are being published.", "Blog") + """
+ hero("Materials &amp; export, explained.", "Practical guides from our team. Articles are being published.", "Blog").replace('class="page-hero"', 'class="page-hero blogs-hero"') + """
 <section><div class="container"><div class="grid grid-3" id="blog-grid"></div></div></section>
 """ + cta())
 
@@ -237,7 +237,7 @@ article("blog-global-shipping-2027.html",
 # ---------------- CONTACT ----------------
 page("contact.html", "Contact Us – Aksun International, Kochi",
  "Contact Aksun International Pvt Ltd, Kaloor, Kochi, Kerala. Request a quote.",
- hero("Request a quote.", "Tell us the product, quantity and destination.", "Contact Us") + """
+ hero("Request a quote.", "Tell us the product, quantity and destination.", "Contact Us").replace('class="page-hero"', 'class="page-hero contact-hero"') + """
 <section><div class="container split" style="align-items:start"><div class="reveal"><h2>Visit or message</h2>
 <ul class="contact-list" id="contact-list"></ul>
 <iframe class="map" title="Map showing Aksun International, Kaloor, Kochi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="map"></iframe></div>

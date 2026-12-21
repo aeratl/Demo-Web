@@ -40,7 +40,7 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 #site-header.scrolled,#site-header.nav-open,body.light-hero #site-header{background:var(--forest);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .nav-bar{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;color:inherit}
-.brand-logo{width:190px;height:58px;object-fit:contain;object-position:left center}
+.brand-logo{width:220px;height:68px;object-fit:contain;object-position:left center}
 .brand-mark{width:38px;height:38px;color:var(--lime)} .brand-mark svg{width:100%;height:100%}
 .brand-text{display:flex;flex-direction:column;line-height:1.05;font-family:var(--head)}
 .brand-text strong{font-family:var(--head);font-size:1.05rem;letter-spacing:.12em;font-weight:800}
@@ -67,6 +67,11 @@ section{padding:clamp(4rem,8vw,7rem) 0}
 .hero p.lede{color:rgba(255,255,255,.85);margin-bottom:2.2rem}
 .btn-row{display:flex;flex-wrap:wrap;gap:.9rem}
 .page-hero{background:var(--forest);color:var(--white);padding:10rem 0 4.5rem;position:relative;overflow:hidden}
+.profile-hero{background-image:linear-gradient(90deg,rgba(16,42,39,.88),rgba(16,42,39,.56)),url("../images/company-profile-bg.jpg");background-size:cover;background-position:center 52%}
+.exports-hero{background-image:linear-gradient(90deg,rgba(16,42,39,.84),rgba(16,42,39,.44)),url("../images/exports-catalogue-bg.jpg");background-size:cover;background-position:center 48%}
+.imports-hero{background-image:linear-gradient(90deg,rgba(16,42,39,.84),rgba(16,42,39,.48)),url("../images/imports-hero-bg.jpg");background-size:cover;background-position:center 48%}
+.blogs-hero{background-image:linear-gradient(90deg,rgba(16,42,39,.86),rgba(16,42,39,.5)),url("../images/blogs-hero-bg.jpg");background-size:cover;background-position:center 48%}
+.contact-hero{background-image:linear-gradient(90deg,rgba(16,42,39,.84),rgba(16,42,39,.48)),url("../images/contact-hero-bg.jpg");background-size:cover;background-position:center 48%}
 .page-hero::after{content:"";position:absolute;right:-120px;top:50%;width:420px;height:420px;border:60px solid rgba(201,223,138,.09);border-radius:50%;transform:translateY(-50%)}
 .page-hero h1{font-size:clamp(2.3rem,5vw,4rem);max-width:18ch}
 .page-hero .lede{color:rgba(255,255,255,.8)}

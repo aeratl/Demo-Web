@@ -18,6 +18,49 @@ window.CATEGORIES = [
 
 (function () {
   const P = (cat, art, name, desc, uses) => ({ cat, art, name, desc, uses: uses || "", image: "", specs: [] });
+  const steelImages = {
+    "Universal Beams & Columns": "assets/products/steel-universal-beams-columns.jpg",
+    "Hollow Sections": "assets/products/steel-hollow-sections.jpg",
+    "Channels": "assets/products/steel-channels.jpg",
+    "Sheet Pile": "assets/products/steel-sheet-pile.jpg",
+    "Angles": "assets/products/steel-angles.jpg",
+    "Bars – Round, Flat, Bright": "assets/products/steel-bars-round-flat-bright.jpg",
+    "Square Deformed Bars & Wire Rod": "assets/products/steel-deformed-bars-wire-rod.jpg",
+    "Sheets, Plates & Coils": "assets/products/steel-sheets-plates-coils.jpg",
+    "Pipes & Fittings": "assets/products/steel-pipes-fittings.jpg",
+    "Gratings": "assets/products/steel-gratings.jpg",
+    "Scaffolding Items": "assets/products/steel-scaffolding.jpg",
+    "Fasteners": "assets/products/steel-fasteners.jpg",
+    "Steel Wires": "assets/products/steel-wires.jpg",
+    "Pre-fabricated Buildings": "assets/products/steel-prefabricated-buildings.jpg",
+    "Roofing Sheets & Accessories": "assets/products/steel-roofing-sheets.jpg",
+    "Wire Mesh": "assets/products/steel-wire-mesh.jpg",
+    "Nails": "assets/products/steel-nails.jpg"
+  };
+  const timberImages = {
+    "Mixed Hardwood": "assets/products/timber-mixed-hardwood.jpg",
+    "Pine Wood": "assets/products/timber-pine-wood.jpg",
+    "Treated Pine Wood": "assets/products/timber-treated-pine-wood.jpg",
+    "Plywood": "assets/products/timber-plywood.jpg"
+  };
+  const boardsImages = {
+    "Gypsum Board": "assets/products/boards-gypsum-board.jpg",
+    "Cement Board": "assets/products/boards-cement-board.jpg",
+    "Paints & Coatings": "assets/products/boards-paints-coatings.jpg",
+    "Waterproofing, Adhesives & Grouts": "assets/products/boards-waterproofing-adhesives-grouts.png"
+  };
+  const pipesImages = {
+    "PVC Pipes": "assets/products/pipes-pvc-pipes.jpg",
+    "GFS Tanks": "assets/products/pipes-gfs-tanks.jpg"
+  };
+  const hvacImages = {
+    "LG AC Units": "assets/products/hvac-lg-ac-units.jpg",
+    "Electrical Systems": "assets/products/hvac-electrical-systems.jpg"
+  };
+  const rawImages = {
+    "Rock Boulders": "assets/products/raw-rock-boulders.jpg",
+    "Sand & Aggregates": "assets/products/raw-sand-aggregates.jpg"
+  };
   window.PRODUCTS = [
     // Structural Steel Supply
     P("steel","beam","Universal Beams & Columns","Universal beams and columns for structural frames and load-bearing steelwork.","Structural frames, industrial buildings and bridges."),
@@ -56,7 +99,10 @@ window.CATEGORIES = [
     // Raw Materials
     P("raw","aggregate","Rock Boulders","Rock boulders for coastal, civil and landscaping works.","Coastal protection and civil works."),
     P("raw","aggregate","Sand & Aggregates","Sand and aggregates for concrete, roads and foundations.","Concrete, roads and foundations.")
-  ].map(p => Object.assign(p, { id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") }));
+  ].map(p => Object.assign(p, {
+    id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+    image: steelImages[p.name] || timberImages[p.name] || boardsImages[p.name] || pipesImages[p.name] || hvacImages[p.name] || rawImages[p.name] || p.image
+  }));
 })();
 
 /* BRAND PARTNERS – shown as names only (no logos). */
