@@ -27,11 +27,11 @@
   .container{width:min(100% - 2rem,var(--max))}
   .grid-3,.grid-2,.grid-4,.grid-5,.steps,.featured-cats,.form,.footer-grid{grid-template-columns:1fr}
   .credential-grid{grid-template-columns:1fr}
-  .certificate-showcase{padding:1rem}
+  .certificate-showcase{padding:.9rem}
   .certificate-showcase-heading{display:block}
   .certificate-showcase-heading p{margin-top:.65rem}
-  .certificate-slide{flex-basis:min(75vw,420px)}
-  .certificate-slide img{height:220px}
+  .certificate-slide{flex-basis:min(72vw,400px)}
+  .certificate-slide img{height:200px}
   .hero{padding-bottom:3.5rem} .hero::after{background:linear-gradient(0deg,var(--forest) 15%,rgba(16,42,39,.6))}
   .btn-row .btn{flex:1 1 100%}
   .search{min-width:100%}
