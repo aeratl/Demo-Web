@@ -95,6 +95,28 @@
     }, 6000);
   };
   startSlideshow(".hero-bg .hero-slide");
+  const certificateTrack = document.querySelector(".certificate-track");
+  if (certificateTrack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const certificateGroup = certificateTrack.querySelector(".certificate-group");
+    if (certificateGroup) {
+      const clone = certificateGroup.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("inert", "");
+      clone.querySelectorAll("img").forEach(image => { image.alt = ""; });
+      certificateTrack.appendChild(clone);
+      certificateTrack.classList.add("is-moving");
+      const certificateGallery = certificateTrack.closest(".certificate-gallery");
+      certificateGallery.classList.add("is-moving");
+      if ("IntersectionObserver" in window) {
+        const certificateObserver = new IntersectionObserver(entries => {
+          certificateGallery.classList.toggle("is-visible", entries[0].isIntersecting);
+        }, { threshold: .1 });
+        certificateObserver.observe(certificateGallery);
+      } else {
+        certificateGallery.classList.add("is-visible");
+      }
+    }
+  }
   const officeTrack = document.querySelector(".office-photo-track");
   if (officeTrack && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const officeSlides = Array.from(officeTrack.querySelectorAll(".office-slide"));

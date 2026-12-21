@@ -105,6 +105,15 @@ page("index.html", "Aksun International – Import Export Company in Kochi, Kera
 <article class="value credential-card credential-summary-card reveal">{CREDENTIAL_ICON}<div class="credential-card-copy"><h3>MSME Registered</h3><ul class="credential-summary"><li>Government of India</li><li>Micro Enterprise</li></ul></div></article>
 <article class="value credential-card credential-summary-card reveal">{CREDENTIAL_ICON}<div class="credential-card-copy"><h3>Nippon Paint</h3><ul class="credential-summary"><li>Authorised Distributor</li><li>Maldives Region | 2026–2027</li></ul></div></article>
 <article class="value credential-card credential-summary-card reveal">{CREDENTIAL_ICON}<div class="credential-card-copy"><h3>FIEO Registered</h3><ul class="credential-summary"><li>Registered Merchant Exporter</li><li>Federation of Indian Export Organisations</li></ul></div></article>
+</div>
+<div class="certificate-showcase">
+<div class="certificate-showcase-heading"><div><span class="eyebrow">Official recognition</span><h3>Our certificates</h3></div><p>Registrations and partnership recognition from respected institutions and brands.</p></div>
+<div class="certificate-gallery" role="region" aria-label="Company certificates" tabindex="0">
+<div class="certificate-track"><div class="certificate-group">
+<figure class="certificate-slide"><img src="assets/images/certificates/udyam-msme-registration.jpg" alt="Udyam registration certificate issued to Aksun International Private Limited" loading="lazy" decoding="async"><figcaption><span aria-hidden="true">01</span>Udyam / MSME Registration</figcaption></figure>
+<figure class="certificate-slide"><img src="assets/images/certificates/nippon-paint-distributor.jpg" alt="Nippon Paint authorised distributor certificate for Aksun International in the Maldives Region, 2026–2027" loading="lazy" decoding="async"><figcaption><span aria-hidden="true">02</span>Nippon Paint Authorised Distributor</figcaption></figure>
+<figure class="certificate-slide"><img src="assets/images/certificates/fieo-membership-certificate.jpg" alt="FIEO Registration Cum Membership Certificate issued to Aksun International Private Limited" loading="lazy" decoding="async"><figcaption><span aria-hidden="true">03</span>FIEO Registration Cum Membership</figcaption></figure>
+</div></div></div>
 </div></div></section>
 
 <section class="white"><div class="container"><div class="section-head reveal"><span class="eyebrow">Export-ready building materials</span><h2>Everything a project needs, from one partner.</h2></div>
@@ -130,44 +139,6 @@ page("profile.html", "Company Profile – Aksun International Pvt Ltd, Kochi",
 <p class="lede">An import-export company based in Kochi, Kerala, connecting international buyers with reliable Indian manufacturers.</p>
 <p>We handle sourcing, quality checks and shipping coordination, so buyers in the Middle East, Africa, Asia and beyond can deal with one partner for multiple product categories. Kochi is our headquarters and sourcing hub.</p></div>
 <div class="frame reveal"><img src="assets/images/company-introduction.png" alt="Aksun International office building in Kochi" loading="lazy" decoding="async"></div></div></section>
-
-<section class="credential-section"><div class="container">
-<div class="section-head reveal"><span class="eyebrow">Company credentials</span><h2>Certifications, Registrations &amp; Partnerships</h2></div>
-<div class="grid grid-3 credential-grid">
-<article class="value credential-card credential-detail reveal">
-<div class="credential-card-heading">{CREDENTIAL_ICON}<h3>Udyam / MSME Registration</h3></div>
-<dl class="credential-facts">
-<div><dt>Registration Authority</dt><dd>Ministry of Micro, Small and Medium Enterprises, Government of India</dd></div>
-<div><dt>Enterprise</dt><dd>Aksun International Private Limited</dd></div>
-<div><dt>Udyam Registration Number</dt><dd>UDYAM-KL-02-0156861</dd></div>
-<div><dt>Enterprise Classification</dt><dd>Micro Enterprise</dd></div>
-<div><dt>Major Activity</dt><dd>Manufacturing</dd></div>
-<div><dt>Registration Date</dt><dd>21 May 2026</dd></div>
-<div><dt>Incorporation Date</dt><dd>18 May 2026</dd></div>
-</dl></article>
-<article class="value credential-card credential-detail reveal">
-<div class="credential-card-heading">{CREDENTIAL_ICON}<h3>Nippon Paint – Authorised Distributor</h3></div>
-<dl class="credential-facts">
-<div><dt>Brand</dt><dd>Nippon Paint</dd></div>
-<div><dt>Company</dt><dd>Aksun International Private Limited</dd></div>
-<div><dt>Authorisation</dt><dd>Authorised Distributor</dd></div>
-<div><dt>Territory</dt><dd>Maldives Region</dd></div>
-<div><dt>Validity</dt><dd>2026–2027</dd></div>
-<div><dt>Issued by</dt><dd>Nippon Paint</dd></div>
-<div><dt>Signatory</dt><dd>Mark Titus, President – Decorative Coatings Business</dd></div>
-</dl></article>
-<article class="value credential-card credential-detail reveal">
-<div class="credential-card-heading">{CREDENTIAL_ICON}<h3>FIEO – Registration Cum Membership Certificate</h3></div>
-<dl class="credential-facts">
-<div><dt>Organisation</dt><dd>Federation of Indian Export Organisations (FIEO)</dd></div>
-<div><dt>Registration Number</dt><dd>RCMC/FIEO/18608/2026-2027</dd></div>
-<div><dt>IEC Number</dt><dd>ABFCA7196L</dd></div>
-<div><dt>Registration Category</dt><dd>Merchant Exporter</dd></div>
-<div><dt>Issue Date</dt><dd>02 September 2026</dd></div>
-<div><dt>Valid Until</dt><dd>31 March 2027</dd></div>
-<div class="credential-product-categories"><dt>Registered Product Categories</dt><dd><ul class="credential-products"><li>Engineering and Engineering Products</li><li>Machinery</li><li>Cashew Products</li><li>Coir Products</li></ul></dd></div>
-</dl></article>
-</div></div></section>
 
 <section class="dark"><div class="container"><div class="section-head reveal"><span class="eyebrow">Why Aksun</span><h2>Four reasons buyers work with us.</h2></div><div class="grid grid-4"><div class="value reveal"><span class="n">01</span><h3>Direct manufacturer relationships</h3><p>Established Indian manufacturers and brands.</p></div><div class="value reveal"><span class="n">02</span><h3>Transparent pricing</h3><p>Clear prices and clear product specifications.</p></div><div class="value reveal"><span class="n">03</span><h3>Documentation &amp; logistics</h3><p>Export documentation and logistics support.</p></div><div class="value reveal"><span class="n">04</span><h3>One partner</h3><p>Multiple product categories from a single supplier.</p></div></div></div></section>
 
